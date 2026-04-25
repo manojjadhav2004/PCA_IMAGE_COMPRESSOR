@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PCA Image Compression Tool</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="app-card">
+            <header class="hero">
+                <p class="badge">Machine Learning Demo</p>
+                <h1>PCA Image Compression Tool</h1>
+                <p>Compress grayscale representation using Principal Component Analysis and compare quality instantly.</p>
+            </header>
+
+            <form id="compress-form" class="controls" enctype="multipart/form-data">
+                <label id="drop-zone" class="drop-zone" for="image-input">
+                    <input id="image-input" type="file" name="image" accept="image/*" hidden required>
+                    <span class="drop-title">Drop image here or click to browse</span>
+                    <span id="file-label" class="drop-subtitle">PNG, JPG, JPEG, BMP, TIFF, WEBP</span>
+                </label>
+
+                <div class="slider-wrap">
+                    <div class="slider-head">
+                        <label for="variance-slider">Compression Level (Retained Variance)</label>
+                        <strong id="variance-value">95%</strong>
+                    </div>
+                    <input id="variance-slider" type="range" min="90" max="99" value="95" step="1">
+                </div>
+
+                <button id="submit-btn" type="submit">Compress Image</button>
+            </form>
+
+            <p id="status" class="status" aria-live="polite"></p>
+
+            <section id="results" class="results hidden">
+                <div class="images-grid">
+                    <article class="image-card">
+                        <h3>Original Image</h3>
+                        <img id="original-preview" alt="Original image preview">
+                    </article>
+
+                    <article class="image-card">
+                        <h3>Compressed Image</h3>
+                        <img id="compressed-preview" alt="Compressed image preview">
+                    </article>
+                </div>
+
+                <div class="metrics">
+                    <article class="metric">
+                        <span>Compression Ratio</span>
+                        <strong id="metric-ratio">-</strong>
+                    </article>
+                    <article class="metric">
+                        <span>Reconstruction Error (MSE)</span>
+                        <strong id="metric-mse">-</strong>
+                    </article>
+                </div>
+
+                <section class="analytics">
+                    <article class="chart-card">
+                        <h3>Variance Retained vs Components</h3>
+                        <canvas id="variance-chart" aria-label="Variance retained versus number of PCA components"></canvas>
+                    </article>
+
+                    <article class="insights-card">
+                        <h3>Performance Insights</h3>
+                        <ul id="insights-list"></ul>
+                    </article>
+                </section>
+
+                <section class="compare-levels">
+                    <h3>Compare Compression Levels (90%, 95%, 99%)</h3>
+                    <div id="compare-grid" class="compare-grid"></div>
+                </section>
+
+                <a id="download-link" class="download-link" href="#">Download Compressed Image</a>
+            </section>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/static/script.js" defer></script>
+</body>
+</html>
